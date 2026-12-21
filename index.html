@@ -6,5 +6,5 @@ body{font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-i
 .controles{margin-top:1rem}
 button{padding:0.4rem 1rem;border:none;border-radius:6px;background:#0f0;color:#222;cursor:pointer;font-weight:bold}
 button:hover{background:#0c0}
-</style></head><body><div id="saat">00:00:00</div><div id="tarih">00.00.0000</div><div class="controles"><button id="format">12/24 Saat</button></div>
-<script>let Format24=true;function guncelle(){const simdi=new Date();document.getElementById('saat').textContent=simdi.toLocaleTimeString('tr-TR',{hour12:!Format24});document.getElementById('tarih').textContent=simdi.toLocaleDateString('tr-TR')}setInterval(guncelle,1000);guncelle();document.getElementById('format').onclick=()=>{Format24=!Format24;guncelle()}</script></body></html>
+</style></head><body><div id="gun">Pazartesi</div><div id="saat">00:00:00</div><div id="tarih">21 Aralık 2026</div><div class="controles"><button id="format">12/24 Saat</button></div>
+<script>const gunler=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];let Format24=true;function guncelle(){const simdi=new Date();document.getElementById('gun').textContent=gunler[simdi.getDay()];document.getElementById('saat').textContent=simdi.toLocaleTimeString('tr-TR',{hour12:!Format24});document.getElementById('tarih').textContent=simdi.toLocaleDateString('tr-TR')}setInterval(guncelle,1000);guncelle();document.getElementById('format').onclick=()=>{Format24=!Format24;guncelle()}</script></body></html>
