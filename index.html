@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dijital Saat</title>
+<style>
+  body { font-family: system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #222; color: #0f0; }
+  #saat { font-size: 5rem; font-family: monospace; text-shadow: 0 0 10px #0f0; }
+</style>
+</head>
+<body>
+<div id="saat">00:00:00</div>
+<script>
+function guncelle() {
+  const simdi = new Date();
+  document.getElementById('saat').textContent = simdi.toLocaleTimeString('tr-TR');
+}
+setInterval(guncelle, 1000);
+guncelle();
+</script>
+</body>
+</html>
