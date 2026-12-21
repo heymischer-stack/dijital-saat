@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Dijital Saat</title><style>
-body{font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;margin:0;background:#222;color:#0f0}
-#saat{font-size:5rem;font-family:monospace;text-shadow:0 0 10px #0f0}
-#tarih{margin-top:0.5rem;font-size:1.5rem;color:#0f0;opacity:0.8}
+body{font-family:'Courier New',monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;margin:0;background:#0a0a0a;color:#0ff}
+#saat{font-size:6rem;text-shadow:0 0 10px #0ff,0 0 20px #0ff,0 0 40px #0ff}
+#tarih{margin-top:0.5rem;font-size:1.5rem;color:#0ff;opacity:0.8}
 .controles{margin-top:1rem}
-button{padding:0.4rem 1rem;border:none;border-radius:6px;background:#0f0;color:#222;cursor:pointer;font-weight:bold}
-button:hover{background:#0c0}
+button{padding:0.4rem 1rem;border:none;border-radius:6px;background:#0ff;color:#000;cursor:pointer;font-weight:bold;font-family:inherit}
+button:hover{background:#0cf}
 </style></head><body><div id="saat">00:00:00</div><div id="tarih">00.00.0000</div><div class="controles"><button id="format">12/24 Saat</button></div>
 <script>let Format24=true;function guncelle(){const simdi=new Date();document.getElementById('saat').textContent=simdi.toLocaleTimeString('tr-TR',{hour12:!Format24});document.getElementById('tarih').textContent=simdi.toLocaleDateString('tr-TR')}setInterval(guncelle,1000);guncelle();document.getElementById('format').onclick=()=>{Format24=!Format24;guncelle()}</script></body></html>
